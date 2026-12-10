@@ -8,10 +8,11 @@
 <meta property="og:title" content="AI Governance Chain">
 <meta property="og:description" content="Turn the world's AI laws into checks your code, your agents and your CI can run.">
 <meta property="og:url" content="https://aigovernancechain.com/">
-<link rel="alternate" type="text/calendar" title="World AI-law deadlines" href="deadlines.ics">
+<link rel="alternate" type="text/calendar" title="World AI-law deadlines" href="/deadlines.ics">
 <style>
-:root{--paper:#eef1ee;--card:#f8faf8;--ink:#18222e;--muted:#5d6b78;--steel:#9aa8b4;--stamp:#2f6b5e;--stamp-2:#e2ece8;--amber:#c9861a;--amber-2:#f6ead2;--rule:#d5dcd8;
---mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{--paper:#F6F3EE;--card:#FFFFFF;--panel:#EBE6DE;--ink:#111E3A;--navy:#111E3A;--muted:#5B6476;--steel:#CFC8BC;--stamp:#A3402A;--stamp-2:#F3E3DC;--amber:#A3402A;--amber-2:#EBE6DE;--rule:#CFC8BC;
+--serif:Newsreader,"Iowan Old Style",Georgia,"Times New Roman",serif;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:Geist,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
 a{color:var(--stamp)}a:hover{text-decoration-thickness:2px}
@@ -23,13 +24,13 @@ header{display:flex;align-items:center;justify-content:space-between;padding:20p
 nav a{margin-left:18px;color:var(--ink);text-decoration:none;font-size:14px}nav a:hover{color:var(--stamp)}
 .hero{padding:36px 0 8px}
 .eyebrow{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-h1{font:700 clamp(34px,5.4vw,62px)/1.02 var(--sans);letter-spacing:-.03em;margin:14px 0 12px;max-width:15ch}
+h1{font:700 clamp(34px,5.4vw,62px)/1.04 var(--serif);letter-spacing:-.03em;margin:14px 0 12px;max-width:15ch}
 .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:0 0 26px}
 .finder{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:22px}
 .group{margin:0 0 14px}.group b{display:block;font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 13px/1 var(--mono);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
-.chip:hover{border-color:var(--steel)}.chip[aria-pressed=true]{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.chip{font:500 13px/1 var(--mono);padding:8px 11px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--steel)}.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#F6F3EE}
 .chain{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:22px 0 6px;counter-reset:l}
 .link{position:relative;padding:14px 12px 12px;border:2.5px solid var(--steel);border-radius:40px;margin-right:-10px;background:var(--card);text-align:center;transition:border-color .3s,background .3s}
 .link.on{border-color:var(--stamp);background:var(--stamp-2)}
@@ -38,26 +39,26 @@ h1{font:700 clamp(34px,5.4vw,62px)/1.02 var(--sans);letter-spacing:-.03em;margin
 .link .d{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3}
 .cmd{display:flex;gap:8px;align-items:stretch;margin-top:16px}
 pre,code{font-family:var(--mono)}
-.cmd pre{flex:1;min-width:0;margin:0;background:var(--ink);color:#e7efe9;padding:12px 14px;border-radius:10px;font-size:13px;overflow:auto;white-space:pre}
+.cmd pre{flex:1;min-width:0;margin:0;background:var(--navy);color:#F6F3EE;padding:12px 14px;border-radius:10px;font-size:13px;overflow:auto;white-space:pre}
 button.copy{font:600 12px var(--mono);border:0;border-radius:10px;background:var(--stamp);color:#fff;padding:0 14px;cursor:pointer}
 .results{margin-top:18px;max-height:440px;overflow:auto;border-top:1px solid var(--rule)}
 .ob{display:grid;grid-template-columns:96px 1fr 110px;gap:14px;padding:12px 2px;border-bottom:1px solid var(--rule);align-items:start}
 .ob .j{font:600 12px/1.4 var(--mono);color:var(--stamp)}.ob .t{font-weight:600}.ob .p{color:var(--muted);font-size:14px;margin-top:3px}
 .ob .w{font:12px/1.4 var(--mono);text-align:right;color:var(--muted)}
 .tag{display:inline-block;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:4px 6px;border-radius:5px;margin-top:4px}
-.tag.applicable{background:var(--stamp-2);color:var(--stamp)}.tag.not-yet-applicable{background:var(--amber-2);color:#8a5a0b}.tag.voluntary,.tag.proposed{background:#e9edf1;color:var(--muted)}
+.tag.applicable{background:var(--stamp-2);color:var(--stamp)}.tag.not-yet-applicable{background:var(--panel);color:var(--navy)}.tag.voluntary,.tag.proposed{background:#F6F3EE;color:var(--muted);border:1px solid var(--rule)}
 .note{font-size:13px;color:var(--muted);margin:12px 0 0}
 section{padding:56px 0 8px}
-h2{font:700 30px/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 8px}
+h2{font:700 32px/1.1 var(--serif);letter-spacing:-.02em;margin:0 0 8px}
 .sub{color:var(--muted);margin:0 0 22px;max-width:62ch}
 .dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .dd{background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--amber);border-radius:10px;padding:12px 14px}
 .dd .date{font:700 15px var(--mono)}.dd .jur{font:600 11px var(--mono);color:var(--amber);letter-spacing:.08em;margin-left:6px}.dd .what{font-size:14px;margin-top:4px}
-.btn{display:inline-block;font:600 14px var(--sans);padding:11px 16px;border-radius:10px;background:var(--ink);color:#fff;text-decoration:none;margin:18px 8px 0 0}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.btn{display:inline-block;font:600 14px var(--sans);padding:11px 16px;border-radius:10px;background:var(--stamp);color:#fff;text-decoration:none;margin:18px 8px 0 0}.btn.alt{background:transparent;color:var(--navy);border:1px solid var(--navy)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}
-.box h3{margin:0 0 6px;font-size:17px}.box p{margin:0 0 10px;color:var(--muted);font-size:14px}
-.box pre{background:var(--ink);color:#e7efe9;border-radius:8px;padding:10px;font-size:12px;overflow:auto;margin:0}
+.box h3{margin:0 0 6px;font:700 19px/1.2 var(--serif)}.box p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.box pre{background:var(--navy);color:#F6F3EE;border-radius:8px;padding:10px;font-size:12px;overflow:auto;margin:0}
 .regimes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .rg{display:block;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
 .rg:hover{border-color:var(--stamp)}.rg .c{font:700 12px var(--mono);color:var(--stamp)}.rg .nm{font-weight:600;font-size:14px;margin:4px 0}.rg .meta{font:12px var(--mono);color:var(--muted)}
@@ -70,8 +71,8 @@ footer p{margin:6px 0;max-width:80ch}
 <body>
 <div class="wrap">
 <header>
-  <a class="brand" href="./"><i aria-hidden="true"></i>AI Governance Chain</a>
-  <nav><a href="#deadlines">Deadlines</a><a href="#repo">Your repo</a><a href="#regimes">Regimes</a><a href="watch/">Watch</a><a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/spec/AI_GOVERNANCE-spec.md">Spec</a><a href="https://github.com/mathieugouanou/aigovernancechain">GitHub</a></nav>
+  <a class="brand" href="/"><i aria-hidden="true"></i>AI Governance Chain</a>
+  <nav><a href="#deadlines">Deadlines</a><a href="#repo">Your repo</a><a href="#regimes">Regimes</a><a href="/watch/">Watch</a><a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/spec/AI_GOVERNANCE-spec.md">Spec</a><a href="https://github.com/mathieugouanou/aigovernancechain">GitHub</a></nav>
 </header>
 
 <div class="hero">
@@ -129,10 +130,10 @@ npx aigovernancechain check</pre></div>
 <footer>
   <p><b>Not legal advice.</b> AI Governance Chain is open data and open-source tooling. Results describe draft, dated data and self-declared files. They are never a certification. <a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/DISCLAIMER.md">Disclaimer</a>.</p>
   <p>Episodes are presented by Mathieu K. Gouanou's AI twin. Mathieu writes every script and checks every source. <a href="https://github.com/mathieugouanou/aigovernancechain#governance-and-neutrality">Founder disclosure</a>.</p>
-  <p>Code Apache-2.0 · Data and docs CC BY 4.0 · <a href="atlas.json">atlas.json</a> · <a href="deadlines.ics">deadlines.ics</a> · <a href="schema/ai-governance.v0.1.json">schema</a> · <a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/CHARTER.md">Charter</a></p>
+  <p>Code Apache-2.0 · Data and docs CC BY 4.0 · <a href="/atlas.json">atlas.json</a> · <a href="/deadlines.ics">deadlines.ics</a> · <a href="/schema/ai-governance.v0.1.json">schema</a> · <a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/CHARTER.md">Charter</a></p>
   <p>Free to use and share under the licences above, with attribution. Commercial use of the AI GOVERNANCE CHAIN&trade; name or logo, beyond what the <a href="https://github.com/mathieugouanou/aigovernancechain/blob/main/TRADEMARK.md">Trademark policy</a> allows, requires a written licence: <a href="mailto:contact&#64;aigovernancechain.com">contact&#64;aigovernancechain.com</a></p>
   <p>AI GOVERNANCE CHAIN&trade;<br>&copy; 2026 Mathieu K. Gouanou. Licensed as stated above; all other rights reserved.<br>Mathieu K. Gouanou is a member of the Harvard Business Review Advisory Council, an opt-in research community of business professionals.<br>Document standard: human-first AI governance.</p>
-  <p>This page sets no cookies, uses no analytics, and loads nothing from third parties. <a href="privacy/">Privacy notice</a>.</p>
+  <p>This page sets no cookies, uses no analytics, and loads nothing from third parties. <a href="/privacy/">Privacy notice</a>.</p>
 </footer>
 </div>
 
@@ -188,7 +189,7 @@ document.addEventListener('click', e => {
   if (b) { navigator.clipboard?.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1400); }
 });
 chips('g-j', J, 'j'); chips('g-r', R, 'r'); chips('g-u', U, 'u');
-fetch('atlas.json').then(r => r.json()).then(a => {
+fetch('/atlas.json').then(r => r.json()).then(a => {
   atlas = a;
   const d = new Date(a.generated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   document.getElementById('asof').textContent = `Open data · ${a.regimes.length} regimes · ${a.obligations.length} obligations · as of ${d}`;
